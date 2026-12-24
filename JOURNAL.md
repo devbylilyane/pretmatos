@@ -27,3 +27,12 @@ et l'erreur affichée était: PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED
 ensuite, j'ai vérifié la version de mysql2 (3.27.0) puis je me suis connectée directement à MySQL pour vérifier le contenu de la base
 
 Puis, j'ai vu que les 6 matériels étaient bien présents donc j'ai relancé la commande curl et cette fois la liste s'est affichée comme il faut.
+
+## Partie 2.1 - Couverture des tests
+
+- Création de la branche ajout-ci
+- Ajout du seuil de couverture de 70% dans vitest.config.js
+- npm run coverage : 95% des lignes couvertes
+- J'ai mis le seuil à 99% pour voir si ça bloquait bien
+- Une erreur s'est affichée comme prévu: (ERROR: Coverage for lines (95%) does not meet global threshold (99%))
+puis j'ai remis le seuil à 70% et relancé la commande avec succès sans erreur
