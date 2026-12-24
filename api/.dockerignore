@@ -1,0 +1,16 @@
+# Dépendances locales
+node_modules
+
+# Tests et résulats de couverture
+tests
+coverage
+
+# Fichiers de configuration sensibles
+.env
+.env.*
+
+# Historique de Git
+.git
+
+# Fichiers de logs
+*.log

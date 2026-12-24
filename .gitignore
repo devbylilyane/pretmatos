@@ -1,2 +1,7 @@
 node_modules/
 coverage/
+
+# Fichiers contenant des informations sensibles
+.env
+.env.*
+!.env.example

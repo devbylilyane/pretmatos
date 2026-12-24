@@ -56,3 +56,10 @@ Attention : les tests d'intégration vident la table des prêts.
 | `GET /api/materiels` | Le matériel et sa disponibilité |
 | `POST /api/prets` | Prêter un matériel : `{"materielId": 1, "emprunteur": "Inès"}` |
 | `PUT /api/prets/:id/retour` | Enregistrer le retour d'un prêt |
+
+### Configuration locale
+
+Copier le fichier .env.example vers .env, puis
+renseigner les variables et les mots de passe requis
+
+(Le fichier .env doit pas être envoyé sur GitHub)
