@@ -36,3 +36,27 @@ Puis, j'ai vu que les 6 matériels étaient bien présents donc j'ai relancé la
 - J'ai mis le seuil à 99% pour voir si ça bloquait bien
 - Une erreur s'est affichée comme prévu: (ERROR: Coverage for lines (95%) does not meet global threshold (99%))
 puis j'ai remis le seuil à 70% et relancé la commande avec succès sans erreur
+
+## Partie 3.1 - Correction du Dockerfile
+
+| Catégorie | Problème | Correction |
+|---|---|---|
+| Sécurité | Mot de passe visible | Suppression du mot de passe |
+| Sécurité | Application lancée en root | Ajout de USER node |
+| Sécurité | Fichiers sensibles non exclus | Création du .dockerignore |
+| Reproductibilité | Version de Node non définie | Utilisation de Node 22 |
+| Reproductibilité | Versions des dépendances non garanties | Utilisation de npm ci |
+| Performance | Code copié trop tôt | Copie du code après npm ci |
+| Performance | Dépendances inutiles en production | Ajout de --omit=dev |
+| Exploitation | Démarrage via un shell | Démarrage direct avec Node.js |
+
+## Partie 3.2 - Gestion des secrets
+
+- Retrait du fichier .env du suivi Git avec git rm --cached
+- Conservation du fichier .env sur mon ordinateur
+- Modification du .gitignore pour éviter son envoi sur GitHub
+- Création du fichier .env.example sans mots de passe
+- Suppression du mot de passe présent dans le Dockerfile et le README
+
+! les anciens mots de passe restent visibles dans
+l'historique Git donc il faut les remplacer
