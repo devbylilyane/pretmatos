@@ -52,4 +52,18 @@ describe('Les prêts, avec MySQL', () => {
     const liste = await request(app).get('/api/materiels');
     expect(liste.body.find((m) => m.id === 3).disponible).toBe(true);
   });
+
+  it('refuse un prêt déjà rendu (409)', async () => {
+    // créer un prêt
+    const pret = await request(app).post('/api/prets').send({ materielId: 3, emprunteur: 'Inès' });
+    // effectuer le premier retour
+    const res = await request(app).put(`/api/prets/${pret.body.id}/retour`);
+    expect(res.status).toBe(200);
+    // vérifier que le premier retour réussit (200)
+    expect(res.body.rendu).toBe(true);
+    // effectuer le deuxième retour
+    const res2 = await request(app).put(`/api/prets/${pret.body.id}/retour`);
+    // vérifier que le deuxième retour est refusé (409)
+    expect(res2.status).toBe(409);
+  });
 });
